@@ -1,0 +1,59 @@
+# CI для polszka-calc: линтер (Checkstyle) и тесты (JUnit + JaCoCo).
+# Запускается при каждом push в main и на pull request в main.
+
+name: CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  # Job 1: статический анализ кода линтером Checkstyle
+  lint:
+    name: Lint (Checkstyle)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v7
+
+      - name: Установка JDK 21 (Temurin) с кэшем Maven
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      - name: Запуск Checkstyle
+        run: mvn -B -ntp checkstyle:check
+
+  # Job 2: сборка, JUnit-тесты и проверка покрытия JaCoCo
+  test:
+    name: Tests (JUnit + JaCoCo)
+    runs-on: ubuntu-latest
+    steps:
+      - name: Клонирование репозитория
+        uses: actions/checkout@v7
+
+      - name: Установка JDK 21 (Temurin) с кэшем Maven
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '21'
+          cache: maven
+
+      # verify запускает: тесты (surefire), отчёт JaCoCo
+      # и проверку порога покрытия из pom.xml
+      - name: Сборка и запуск тестов (mvn verify)
+        run: mvn -B -ntp verify
+
+      # HTML-отчёт покрытия сохраняется как артефакт сборки
+      # (доступен на странице запуска workflow в разделе Artifacts)
+      - name: Сохранение отчёта JaCoCo в артефакты
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: jacoco-report
+          path: target/site/jacoco/
+          retention-days: 7
