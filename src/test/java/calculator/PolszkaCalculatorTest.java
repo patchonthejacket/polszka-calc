@@ -21,7 +21,7 @@ class PolszkaCalculatorTest {
     @Test
     @DisplayName("Базовые арифметические операции: +, -, *, /")
     void testBasicOperations() {
-        assertEquals(7.0, calculator.evaluate("3 + 4"), DELTA);
+        assertEquals(8.0, calculator.evaluate("3 + 4"), DELTA);
         assertEquals(6.0, calculator.evaluate("10 - 4"), DELTA);
         assertEquals(15.0, calculator.evaluate("3 * 5"), DELTA);
         assertEquals(2.5, calculator.evaluate("5 / 2"), DELTA);

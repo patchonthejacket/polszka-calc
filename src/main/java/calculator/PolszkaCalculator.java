@@ -294,6 +294,10 @@ public final class PolszkaCalculator {
         return Character.isDigit(ch) || ch == '.';
     }
 
+    public double negate(final double value) {
+        return -value;
+    }
+
     private boolean isNumber(final String token) {
         return isDigitOrDot(token.charAt(0));
     }
