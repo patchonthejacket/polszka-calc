@@ -22,7 +22,7 @@ public final class ConsoleApp {
         PolszkaCalculator calculator = new PolszkaCalculator();
         Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8);
 
-        System.out.println("POLSZKA CALCULATOR !!!");
+        System.out.println("--------------------------------------------------------------------------------POLSZKA CALCULATOR !!!--------------------------------------------------------------------------------");
         System.out.println(" Введите выражение (exit - выход)");
 
         while (true) {
